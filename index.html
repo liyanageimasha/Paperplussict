@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PaperPlus ICT Academy</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;margin:0;background:#ffffff;color:#333;}
+a{text-decoration:none;}
+nav{background:#ff7a00;color:white;display:flex;justify-content:space-between;padding:15px 40px;position:sticky;top:0;z-index:1000;border-bottom:4px solid #ffa347;}
+nav ul{display:flex;list-style:none;}
+nav ul li{margin-left:20px;}
+nav ul li a{color:white;font-weight:bold;padding:6px 12px;border-radius:6px;transition:0.3s;}
+nav ul li a:hover{background:#ffa347;}
+.logo{font-size:28px;font-weight:bold;display:flex;align-items:center;}
+.logo span{font-size:32px;margin-right:8px;transform:rotate(-15deg);}
+#home{display:flex;flex-direction:column;align-items:center;padding:60px 20px;}
+#home h1{font-size:42px;margin-bottom:10px;color:#ff7a00;text-align:center;text-shadow:1px 1px 4px #ffa347;}
+#home p{font-size:20px;margin-bottom:50px;text-align:center;}
+.options{display:flex;gap:30px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:20px;justify-content:center;}
+.options::-webkit-scrollbar{height:8px;}
+.options::-webkit-scrollbar-thumb{background:#ff7a00;border-radius:4px;}
+.card{background:white;padding:25px;text-align:center;border-radius:20px;width:180px;box-shadow:0 8px 20px rgba(0,0,0,0.15);border-top:5px solid #ff7a00;transition:0.3s;cursor:pointer;flex:0 0 auto;margin-bottom:20px;}
+.card img{width:60px;margin-bottom:12px;transition:transform 0.3s;}
+.card:hover img{transform:rotate(10deg) scale(1.1);}
+.card h2{margin-bottom:12px;color:#ff7a00;}
+.card button,.card a{padding:8px 15px;border:none;border-radius:10px;background:#ff7a00;color:white;font-weight:bold;cursor:pointer;transition:0.3s;text-decoration:none;display:inline-block;margin:5px 2px;}
+.card button:hover,.card a:hover{background:#ffa347;}
+.download-btn{background:#007fff;color:white;border:none;padding:8px 15px;border-radius:10px;font-weight:bold;transition:0.3s;margin-top:5px;display:inline-block;text-decoration:none;}
+.download-btn:hover{background:#0059b3;}
+.login-box{width:350px;margin:40px auto;background:white;padding:30px;text-align:center;border-radius:15px;box-shadow:0 8px 25px rgba(0,0,0,0.15);}
+.login-box input{width:90%;padding:10px;margin:8px;border:1px solid #ccc;border-radius:8px;}
+.login-box button{background:#ff7a00;color:white;border:none;padding:10px;width:95%;border-radius:8px;cursor:pointer;margin-top:10px;transition:0.3s;}
+.login-box button:hover{background:#ffa347;}
+.page-title{text-align:center;margin-top:40px;font-size:28px;color:#ff7a00;}
+.dashboard{width:750px;margin:auto;text-align:center;padding:40px;background:white;border-radius:15px;margin-top:40px;box-shadow:0 8px 25px rgba(0,0,0,0.1);}
+.mark-entry input{padding:10px;margin:10px;width:120px;border:1px solid #ccc;border-radius:5px;}
+.mark-entry button{padding:10px 20px;background:#ff7a00;color:white;border:none;border-radius:5px;cursor:pointer;margin-top:10px;transition:0.3s;}
+.mark-entry button:hover{background:#ffa347;}
+.dashboard-info{display:flex;justify-content:space-around;margin-bottom:30px;flex-wrap: wrap;gap:20px;}
+.info-box{background:#fff3e0;padding:20px;border-radius:12px;width:160px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+.info-box h3{margin-bottom:10px;color:#ff7a00;}
+.info-box p{font-size:18px;font-weight:bold;}
+.student-photo{width:100px;height:100px;border-radius:50%;object-fit:cover;margin-bottom:10px;border:3px solid #ff7a00;}
+#modalPreview{display:none;position:fixed;z-index:10000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center;}
+#modalContent{background:white;width:80%;height:80%;border-radius:12px;padding:20px;position:relative;}
+#modalContent iframe{width:100%;height:100%;border:none;}
+.closeModal{position:absolute;top:10px;right:20px;font-size:28px;font-weight:bold;cursor:pointer;color:#ff7a00;}
+section,.login-box,.dashboard,.papers-container,.recordings-container,.mark-analysis{display:none;}
+.papers-row,.recordings-row{display:flex;gap:20px;flex-wrap:wrap;padding:20px;justify-content:center;}
+.papers-row::-webkit-scrollbar,.recordings-row::-webkit-scrollbar{height:8px;}
+.papers-row::-webkit-scrollbar-thumb,.recordings-row::-webkit-scrollbar-thumb{background:#ff7a00;border-radius:4px;}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo"><span>📘</span>PaperPlus ICT</div>
+<ul>
+<li><a href="#" onclick="showSection('home')">Home</a></li>
+<li><a href="#" onclick="showSection('login')">Login</a></li>
+<li><a href="#" onclick="showSection('papers')">Model Papers</a></li>
+<li><a href="#" onclick="showSection('discussions')">Paper Discussions</a></li>
+<li><a href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+<li><a href="#" onclick="showSection('markAnalysis')">Mark Analysis</a></li>
+</ul>
+</nav>
+
+<section id="home" style="display:block;">
+<h1>PaperPlus ICT Academy</h1>
+<p>Structured learning, model papers, discussions, and track your progress professionally.</p>
+<div class="options">
+  <div class="card"><img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png"><h2>Model Papers</h2><button onclick="showSection('papers')">Explore</button></div>
+  <div class="card"><img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png"><h2>Paper Discussions</h2><button onclick="showSection('discussions')">View</button></div>
+  <div class="card"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828479.png"><h2>Mark Analysis</h2><button onclick="showSection('markAnalysis')">Analyze</button></div>
+  <div class="card"><img src="https://cdn-icons-png.flaticon.com/512/992/992700.png"><h2>Dashboard</h2><button onclick="showSection('dashboard')">Go</button></div>
+  <div class="card"><img src="https://cdn-icons-png.flaticon.com/512/748/748113.png"><h2>Login</h2><button onclick="showSection('login')">Login</button></div>
+</div>
+</section>
+
+<div class="login-box" id="login">
+<h2>Student Login (Optional)</h2>
+<input type="text" placeholder="Username" id="loginUser">
+<input type="password" placeholder="Password" id="loginPass">
+<button onclick="login()">Login</button>
+<p>Don't have an account?</p>
+<h3>Create New Account</h3>
+<input type="text" placeholder="Full Name" id="newName">
+<input type="text" placeholder="Username" id="newUser">
+<input type="password" placeholder="Password" id="newPass">
+<button onclick="createAccount()">Create Account</button>
+</div>
+
+<div class="papers-container" id="papers">
+<h1 class="page-title">Monthly Model Papers</h1>
+</div>
+
+<div class="recordings-container" id="discussions">
+<h1 class="page-title">Paper Discussion Recordings</h1>
+</div>
+
+<div class="dashboard" id="dashboard">
+<h1>Dashboard</h1>
+<div class="dashboard-info">
+<div class="info-box"><img src="https://cdn-icons-png.flaticon.com/512/147/147144.png" class="student-photo"><h3>Student</h3><p id="studentName">Guest</p></div>
+<div class="info-box"><h3>Papers Written</h3><p id="papersWritten">0</p></div>
+<div class="info-box"><h3>Grade</h3><p id="grade">N/A</p></div>
+<div class="info-box"><h3>Average</h3><p id="avgMark">0</p></div>
+</div>
+</div>
+
+<div class="dashboard" id="markAnalysis">
+<h1>Mark Analysis</h1>
+<div class="mark-entry">
+<input id="week" placeholder="Week Number">
+<input id="marks" placeholder="Marks (0-100)">
+<button onclick="addMarks()">Add Marks</button>
+</div>
+<canvas id="marksChart"></canvas>
+</div>
+
+<div id="modalPreview">
+<div id="modalContent">
+<span class="closeModal" onclick="closeModal()">&times;</span>
+<iframe id="previewFrame"></iframe>
+</div>
+</div>
+
+<script>
+function showSection(id){['home','login','papers','discussions','dashboard','markAnalysis'].forEach(sec=>document.getElementById(sec).style.display=(sec===id)?'block':'none');}
+
+// Mark Analysis
+let weeks=[], marks=[];
+const ctx=document.getElementById("marksChart").getContext("2d");
+let chart=new Chart(ctx,{
+    type:'line',
+    data:{labels:weeks,datasets:[{label:'Marks',data:marks,borderColor:'#ff7a00',tension:0.3,fill:false}]},
+    options:{scales:{y:{beginAtZero:true,max:100}}}
+});
+function addMarks(){
+    let week=document.getElementById("week").value, mark=document.getElementById("marks").value;
+    if(week && mark){
+        weeks.push("Week "+week);
+        marks.push(Math.min(Math.max(parseInt(mark),0),100)); // clamp between 0-100
+        chart.update();
+        updateDashboard();
+    } else alert("Enter week and marks!");
+}
+function updateDashboard(){
+    document.getElementById("papersWritten").innerText = marks.length;
+    let avg=marks.length ? (marks.reduce((a,b)=>a+b,0)/marks.length).toFixed(2) : 0;
+    document.getElementById("avgMark").innerText=avg;
+    let grade='N/A';
+    if(avg>=90) grade='A+';
+    else if(avg>=80) grade='A';
+    else if(avg>=70) grade='B+';
+    else if(avg>=60) grade='B';
+    else if(avg>0) grade='C';
+    document.getElementById("grade").innerText=grade;
+}
+
+// Optional login
+let accounts=[], currentUser=null;
+function createAccount(){const name=document.getElementById('newName').value,user=document.getElementById('newUser').value,pass=document.getElementById('newPass').value;if(name && user && pass){accounts.push({name,user,pass,papers:[],average:0});alert('Account Created!');}else alert('Fill all fields!');}
+function login(){const user=document.getElementById('loginUser').value,pass=document.getElementById('loginPass').value;const acc=accounts.find(a=>a.user===user && a.pass===pass);if(acc){currentUser=acc;alert('Login Successful!');showSection('dashboard');}else alert('Invalid login!');}
+
+// Modal preview
+function previewPaper(file){document.getElementById('previewFrame').src=file;document.getElementById('modalPreview').style.display='flex';}
+function closeModal(){document.getElementById('modalPreview').style.display='none';document.getElementById('previewFrame').src='';}
+
+// Model Papers without folder
+const months=["January","February"], weeksPerMonth=4;
+const papersContainer=document.getElementById("papers");
+months.forEach(month=>{
+    const row=document.createElement("div");
+    row.className="papers-row";
+    for(let i=1;i<=weeksPerMonth;i++){
+        const div=document.createElement("div");
+        div.className="card";
+        const title=document.createElement("h2");
+        title.innerText=month+" - Week "+i;
+        div.appendChild(title);
+
+        const preview=document.createElement("button");
+        preview.innerText="Preview";
+        preview.onclick=()=>previewPaper(`${month}-${i}.pdf`);
+        div.appendChild(preview);
+
+        const download=document.createElement("a");
+        download.innerText="Download";
+        download.href=`${month}-${i}.pdf`;
+        download.className="download-btn";
+        download.download="";
+        div.appendChild(download);
+
+        row.appendChild(div);
+    }
+    papersContainer.appendChild(row);
+});
+
+// Discussions
+const discussionsList=[
+  {week:"January Week 1", file:"recordings/january1.mp4"},
+  {week:"January Week 2", file:"recordings/january2.mp4"},
+  {week:"January Week 3", file:"recordings/january3.mp4"},
+  {week:"January Week 4", file:"recordings/january4.mp4"},
+  {week:"February Week 1", file:"recordings/february1.mp4"},
+  {week:"February Week 2", file:"recordings/february2.mp4"}
+];
+const discussionsContainer=document.getElementById("discussions");
+const rowD=document.createElement("div");
+rowD.className="recordings-row";
+discussionsList.forEach(d=>{
+  const div=document.createElement("div");
+  div.className="card";
+  const img=document.createElement("img");
+  img.src="https://cdn-icons-png.flaticon.com/512/727/727245.png";
+  div.appendChild(img);
+  const title=document.createElement("h2");
+  title.innerText=d.week+" Discussion";
+  div.appendChild(title);
+  const btn=document.createElement("button");
+  btn.innerText="Watch Recording";
+  btn.onclick=()=>alert("Recording not uploaded yet.");
+  div.appendChild(btn);
+  rowD.appendChild(div);
+});
+discussionsContainer.appendChild(rowD);
+</script>
+</body>
+</html>
